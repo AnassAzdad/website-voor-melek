@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voor Melek</title>
+
+<style>
+:root {
+  --bg: #f6f3ef;
+  --card: #ffffff;
+  --text: #2f2a26;
+  --muted: #7a726c;
+  --accent: #d9a7b0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* FALLING HEARTS */
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 18px;
+  color: rgba(217,167,176,0.8);
+  animation: fall linear forwards;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* WRAPPER */
+.wrapper {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 18px 60px;
+  position: relative;
+  z-index: 2;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.header h1 {
+  font-size: 34px;
+  font-weight: normal;
+  margin: 0 0 8px;
+}
+
+.header p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* DIVIDER */
+.divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 32px auto;
+  border-radius: 2px;
+}
+
+/* INTRO */
+.intro {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 22px 20px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* MODAL */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 26px 22px 28px;
+  max-width: 420px;
+  width: 100%;
+  animation: fadeUp .35s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.modal img {
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 10px;
+}
+
+.close {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="header">
+    <h1>Voor Melek</h1>
+    <p>Een plek voor wanneer je me even nodig hebt</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="intro">
+    Dit is geen grote verrassing.<br>
+    Gewoon iets kleins,<br>
+    voor momenten waarop je misschien niet weet wat je nodig hebt —
+    en het hier toch vindt.
+  </div>
+
+  <div class="cards">
+    <div class="card" onclick="openModal('mist')">Open wanneer je me mist</div>
+    <div class="card" onclick="openModal('sleep')">Open wanneer je niet kan slapen</div>
+    <div class="card" onclick="openModal('smile')">Open wanneer je even wil glimlachen</div>
+    <div class="card" onclick="openModal('face')">Mis je mijn gezicht?</div>
+    <div class="card" onclick="openModal('annoyed')">Open wanneer je geïrriteerd op me bent</div>
+    <div class="card" onclick="openModal('us')">Open wanneer je aan ons denkt</div>
+  </div>
+
+  <div class="footer">
+    Met liefde,<br>Anass
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const overlay = document.getElementById("overlay");
+const modal = document.getElementById("modal");
+
+function openModal(type) {
+  let html = "";
+
+  if (type === "mist") {
+    html = `<p>Soms mis je iemand niet omdat je alleen bent,<br>maar omdat het stiller is zonder hen.<br><br>Ik ben er. Ook nu.</p>`;
+  }
+
+  if (type === "sleep") {
+    html = `<p>Als de nacht te stil voelt,<br>hoop ik dat dit je een beetje rust geeft.</p>`;
+  }
+
+  if (type === "smile") {
+    html = `<p>Dit is voor een klein moment.<br><br>Alleen omdat je glimlach het waard is.</p>`;
+  }
+
+  if (type === "face") {
+    html = `<p>Voor wanneer je me even wil zien.<br>Gewoon mij.</p><img src="me.jpeg" alt="Anass">`;
+  }
+
+  if (type === "annoyed") {
+    html = `
+      <p>
+        Als je geïrriteerd op me bent,<br>
+        wil ik dat je weet dat ik je hoor.<br><br>
+        Niet om gelijk te krijgen,<br>
+        maar om je te begrijpen.<br><br>
+        Ik kies jou. Ook op moeilijke momenten
+        Love you.
+      </p>
+    `;
+  }
+
+  if (type === "us") {
+    html = `<p>Wat we hebben is zacht.<br>En echt.<br><br>En precies daarom zo bijzonder.</p>`;
+  }
+
+  modal.innerHTML = html + `<div class="close" onclick="closeModal()">Sluiten</div>`;
+  overlay.classList.add("active");
+}
+
+function closeModal() {
+  overlay.classList.remove("active");
+}
+
+/* FALLING HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 10 + 14 + "px";
+  heart.style.animationDuration = Math.random() * 4 + 6 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
